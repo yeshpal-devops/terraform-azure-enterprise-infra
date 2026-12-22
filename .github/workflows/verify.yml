@@ -1,0 +1,22 @@
+name: Validate Dev Terraform
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '1.10.5'
+          terraform_wrapper: false
+      - name: Validate Dev modules without remote state
+        working-directory: Environment/Dev
+        run: |
+          terraform init -backend=false -input=false
+          terraform validate

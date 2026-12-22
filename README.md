@@ -9,9 +9,13 @@
   <img src="https://img.shields.io/badge/Monitoring-Log%20Analytics-5C2D91?logo=microsoftazure&logoColor=white" alt="Monitoring" />
 </p>
 
-> **Production-style Azure Infrastructure as Code portfolio project** built with reusable Terraform modules, environment separation, secure administration, secrets management, Kubernetes and observability.
+> **Azure Infrastructure as Code reference lab.** Dev modules are present, but production configuration and live deployment are unverified. The CI definitions only initialize providers and validate the Dev root without remote state or cloud actions.
 
-![Azure Architecture](./docs/architecture.svg)
+![Azure Enterprise IaC — reference architecture](docs/engineering-architecture.svg)
+
+[Engineering design notes](docs/engineering-notes.md) · [Repository files](https://github.com/yeshpal-devops/terraform-azure-enterprise-infra)
+
+[Detailed resource architecture](./docs/architecture.svg)
 
 ## 🚀 Project Overview
 
@@ -121,13 +125,14 @@ The next monitoring step is to connect diagnostic settings from AKS, Key Vault, 
 
 ## ⚙️ Terraform Workflow
 
+The updated [Azure DevOps pipeline](azure-pipelines.yml) and [GitHub workflow](.github/workflows/verify.yml) replace placeholder automation with provider initialization (`-backend=false`) and configuration validation. No plan or apply runs automatically; confirm provider compatibility, state, credentials and sandbox costs before using a manual plan. Existing module formatting and plan behavior require review.
+
 ```bash
 cd Environment/Dev
 terraform init
 terraform fmt -recursive
 terraform validate
 terraform plan
-terraform apply
 ```
 
 ### Secure local variables
