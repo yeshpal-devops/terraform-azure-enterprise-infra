@@ -1,0 +1,5 @@
+date,cloud,owner,currency,cost
+2026-12-01,azure,platform,USD,12.10
+2026-12-02,aws,platform,USD,8.20
+2026-12-03,gcp,,USD,2.50
+2026-12-01,azure,platform,AED,50.50

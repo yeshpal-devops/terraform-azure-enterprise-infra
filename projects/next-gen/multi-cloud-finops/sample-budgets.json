@@ -1,0 +1,14 @@
+[
+  {
+    "month": "2026-12",
+    "owner": "platform",
+    "currency": "USD",
+    "limit": "20.00"
+  },
+  {
+    "month": "2026-12",
+    "owner": "platform",
+    "currency": "AED",
+    "limit": "60.00"
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "id": "synthetic-storage",
+    "type": "Microsoft.Storage/storageAccounts",
+    "properties": {
+      "publicNetworkAccess": "Enabled",
+      "allowSharedKeyAccess": false,
+      "allowBlobPublicAccess": false
+    }
+  },
+  {
+    "id": "synthetic-vault",
+    "type": "Microsoft.KeyVault/vaults",
+    "properties": {
+      "publicNetworkAccess": "Disabled"
+    }
+  },
+  {
+    "id": "synthetic-aks",
+    "type": "Microsoft.ContainerService/managedClusters",
+    "properties": {
+      "apiServerAccessProfile": {
+        "enablePrivateCluster": true
+      }
+    }
+  }
+]
