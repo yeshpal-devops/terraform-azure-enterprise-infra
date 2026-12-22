@@ -1,35 +1,17 @@
 trigger: none
-
-pool: Babaji
-
-stages:
-  - stage: as001
-    displayName: stage001
-    jobs:
-      - job: jobno01
-        displayName: job-no-01
-
-        steps:
-        - task: CmdLine@2
-
-
-          displayName: task001
-          inputs:
-            script: |
-              echo Write your commands here
-              
-              echo Hello Guys!!
-
-        - task: CmdLine@2
-          displayName: task002
-          inputs:
-            script: 'echo Hello world'
-
-  - stage: as002
-    jobs:
-    - job: jobno02
-      displayName: job-no-02
-      steps:
-      - task: CmdLine@2
-        inputs:
-          script: 'echo Hello boss'
+pr: none
+pool:
+  vmImage: ubuntu-latest
+steps:
+  - checkout: self
+    persistCredentials: false
+  - task: TerraformInstaller@1
+    inputs:
+      terraformVersion: '1.10.5'
+    displayName: Install pinned Terraform CLI
+  - bash: |
+      set -euo pipefail
+      terraform init -backend=false -input=false
+      terraform validate
+    workingDirectory: 'Environment/Dev'
+    displayName: Validate Dev configuration without state or deployment
